@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planos & Assinaturas - Guia Turístico para Garotas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FFF9FA;
+      color: #2D1B24;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    /* Gradientes personalizados com a paleta exata */
+    .bg-palette-gradient {
+      background: linear-gradient(135deg, #D64950 0%, #D649A5 50%, #BB10D6 100%);
+    }
+    .bg-warm-gradient {
+      background: linear-gradient(135deg, #D67849 0%, #D66954 50%, #D64950 100%);
+    }
+    .text-palette-gradient {
+      background: linear-gradient(135deg, #D64950 0%, #D649A5 55%, #BB10D6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    /* Barra de rolagem estilizada para a tabela no mobile */
+    .custom-scrollbar::-webkit-scrollbar {
+      height: 8px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #FDEEF2;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: linear-gradient(90deg, #D649A5, #D66954);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-[#D649A5] selection:text-white">
+
+  <!-- Toast de Notificação (Substitui alert) -->
+  <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="flex items-center gap-3 px-5 py-3.5 rounded-2xl shadow-xl text-white font-medium bg-palette-gradient">
+      <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+      </svg>
+      <span id="toast-message">Código HTML copiado com sucesso!</span>
+    </div>
+  </div>
+
+  <!-- Cabeçalho / Seção Principal -->
+  <main id="exportable-pricing-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    
+    <!-- Topo com Paleta e Título -->
+    <div class="text-center max-w-3xl mx-auto mb-10">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide uppercase mb-4 bg-[#D649A5]/10 text-[#D649A5] border border-[#D649A5]/25">
+        <span class="w-2 h-2 rounded-full bg-[#BB10D6] animate-pulse"></span>
+        Explore o mundo com segurança & estilo
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#2D1B24] mb-4 leading-tight">
+        Escolha o plano ideal para suas <span class="text-palette-gradient">próximas aventuras</span>
+      </h1>
+      <p class="text-base sm:text-lg text-[#5E4350] leading-relaxed">
+        Roteiros curados por mulheres, mapas de segurança, cafés instagramáveis, experiências exclusivas e suporte dedicado em cada destino.
+      </p>
+
+      <!-- Amostra Visual da Paleta (Discreta e elegante) -->
+      <div class="flex items-center justify-center gap-2 mt-5" title="Paleta Oficial da Plataforma">
+        <span class="w-4 h-4 rounded-full shadow-sm border border-white" style="background-color: #D64950;" title="#D64950"></span>
+        <span class="w-4 h-4 rounded-full shadow-sm border border-white" style="background-color: #D649A5;" title="#D649A5"></span>
+        <span class="w-4 h-4 rounded-full shadow-sm border border-white" style="background-color: #D66954;" title="#D66954"></span>
+        <span class="w-4 h-4 rounded-full shadow-sm border border-white" style="background-color: #BB10D6;" title="#BB10D6"></span>
+        <span class="w-4 h-4 rounded-full shadow-sm border border-white" style="background-color: #D67849;" title="#D67849"></span>
+      </div>
+    </div>
+
+    <!-- Barra de Controles: Alternador Mensal/Anual + Alternador Tabela/Cards + Botão Copiar -->
+    <div class="flex flex-col lg:flex-row items-center justify-between gap-4 bg-white p-4 rounded-3xl shadow-sm border border-[#D649A5]/15 mb-10">
+      
+      <!-- Seletor de Ciclo (Mensal / Anual) -->
+      <div class="flex items-center gap-3 bg-[#FFF5F7] p-1.5 rounded-2xl border border-[#D66954]/20">
+        <button id="btn-monthly" onclick="setBillingCycle('monthly')" class="px-4 py-2 rounded-xl text-sm font-bold transition-all duration-200 bg-[#D64950] text-white shadow-sm">
+          Mensal
+        </button>
+        <button id="btn-yearly" onclick="setBillingCycle('yearly')" class="px-4 py-2 rounded-xl text-sm font-bold transition-all duration-200 text-[#5E4350] hover:text-[#D64950] flex items-center gap-1.5">
+          Anual
+          <span class="px-2 py-0.5 text-[11px] font-extrabold rounded-full bg-[#D67849] text-white">
+            -25% OFF
+          </span>
+        </button>
+      </div>
+
+      <!-- Seletor de Visualização (Tabela Comparativa vs Cards) -->
+      <div class="flex items-center gap-2 bg-[#FFF5F7] p-1.5 rounded-2xl border border-[#D649A5]/20">
+        <button id="btn-view-table" onclick="setViewMode('table')" class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-all duration-200 bg-[#D649A5] text-white shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+          </svg>
+          Tabela Comparativa
+        </button>
+        <button id="btn-view-cards" onclick="setViewMode('cards')" class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-all duration-200 text-[#5E4350] hover:text-[#D649A5]">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+          </svg>
+          Cards de Planos
+        </button>
+      </div>
+
+      <!-- Botão Copiar Código HTML/CSS -->
+      <button onclick="copyEmbedCode()" class="w-full lg:w-auto flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-bold text-white shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200 bg-[#BB10D6] hover:bg-[#a30dbb]">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+        </svg>
+        Copiar Código HTML/CSS
+      </button>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- VISUALIZAÇÃO 1: TABELA COMPARATIVA CLÁSSICA               -->
+    <!-- ========================================================= -->
+    <div id="view-table" class="block">
+      <div class="bg-white rounded-3xl shadow-xl border border-[#D649A5]/20 overflow-hidden">
+        <div class="overflow-x-auto custom-scrollbar">
+          <table class="w-full text-left border-collapse min-w-[820px]">
+            <thead>
+              <tr class="border-b border-[#D649A5]/15">
+                <!-- Coluna de Critérios -->
+                <th class="p-6 w-1/4 bg-[#FFF5F8] align-bottom">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-[#D64950] block mb-1">Compare os detalhes</span>
+                  <h2 class="text-xl font-extrabold text-[#2D1B24]">Planos, Preços & Horários</h2>
+                  <p class="text-xs text-[#6E505E] mt-1 font-normal">Tudo pensado para você viajar sozinha ou com amigas.</p>
+                </th>
+
+                <!-- Plano 1: Exploradora Gratuita (#D67849 / #D66954) -->
+                <th class="p-6 w-1/4 bg-white align-top border-l border-[#D649A5]/10">
+                  <div class="inline-block px-3 py-1 rounded-full text-xs font-bold text-white mb-3" style="background-color: #D67849;">
+                    Para Começar
+                  </div>
+                  <h3 class="text-xl font-extrabold text-[#2D1B24]">Exploradora Gratuita</h3>
+                  <p class="text-xs text-[#6E505E] mt-1 font-normal h-8">Essencial para descobrir destinos e dicas básicas.</p>
+                  <div class="mt-4 pt-4 border-t border-gray-100">
+                    <div class="flex items-baseline gap-1">
+                      <span class="text-3xl font-extrabold text-[#D67849]">Grátis</span>
+                      <span class="text-xs text-[#6E505E] font-medium">/ para sempre</span>
+                    </div>
+                    <p class="text-[11px] text-[#6E505E] mt-1">Sem cartão de crédito</p>
+                  </div>
+                  <button onclick="selectPlan('Exploradora Gratuita')" class="mt-4 w-full py-2.5 px-4 rounded-xl text-sm font-bold border-2 border-[#D67849] text-[#D67849] hover:bg-[#D67849] hover:text-white transition-colors">
+                    Criar Conta Grátis
+                  </button>
+                </th>
+
+                <!-- Plano 2: Roteiro & Dicas VIP (#D649A5 / #D64950 - Mais Popular) -->
+                <th class="p-6 w-1/4 bg-[#FFF5FA] align-top border-l-2 border-r-2 border-[#D649A5] relative">
+                  <div class="absolute top-0 left-0 right-0 h-1.5 bg-palette-gradient"></div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="inline-block px-3 py-1 rounded-full text-xs font-bold text-white bg-palette-gradient shadow-sm">
+                      ★ Mais Popular
+                    </span>
+                  </div>
+                  <h3 class="text-xl font-extrabold text-[#2D1B24]">Roteiro & Dicas VIP</h3>
+                  <p class="text-xs text-[#6E505E] mt-1 font-normal h-8">Guias completos, segurança feminina e descontos.</p>
+                  <div class="mt-4 pt-4 border-t border-[#D649A5]/15">
+                    <div class="flex items-baseline gap-1">
+                      <span class="text-sm font-bold text-[#D649A5]">R$</span>
+                      <span id="table-price-vip" class="text-3xl font-extrabold text-[#D649A5]">29,90</span>
+                      <span class="text-xs text-[#6E505E] font-medium">/mês</span>
+                    </div>
+                    <p id="table-sub-vip" class="text-[11px] text-[#D64950] font-semibold mt-1">Cobrado mensalmente</p>
+                  </div>
+                  <button onclick="selectPlan('Roteiro & Dicas VIP')" class="mt-4 w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-palette-gradient shadow-md hover:opacity-95 transition-opacity">
+                    Assinar Plano VIP
+                  </button>
+                </th>
+
+                <!-- Plano 3: Club das Viajantes (#BB10D6) -->
+                <th class="p-6 w-1/4 bg-white align-top border-l border-[#D649A5]/10">
+                  <div class="inline-block px-3 py-1 rounded-full text-xs font-bold text-white mb-3" style="background-color: #BB10D6;">
+                    Experiência Completa
+                  </div>
+                  <h3 class="text-xl font-extrabold text-[#2D1B24]">Club das Viajantes</h3>
+                  <p class="text-xs text-[#6E505E] mt-1 font-normal h-8">Roteiros sob medida, concierge e encontros ao vivo.</p>
+                  <div class="mt-4 pt-4 border-t border-gray-100">
+                    <div class="flex items-baseline gap-1">
+                      <span class="text-sm font-bold text-[#BB10D6]">R$</span>
+                      <span id="table-price-club" class="text-3xl font-extrabold text-[#BB10D6]">59,90</span>
+                      <span class="text-xs text-[#6E505E] font-medium">/mês</span>
+                    </div>
+                    <p id="table-sub-club" class="text-[11px] text-[#BB10D6] font-semibold mt-1">Cobrado mensalmente</p>
+                  </div>
+                  <button onclick="selectPlan('Club das Viajantes')" class="mt-4 w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white transition-colors hover:opacity-90" style="background-color: #BB10D6;">
+                    Entrar para o Club
+                  </button>
+                </th>
+              </tr>
+            </thead>
+
+            <tbody class="divide-y divide-[#D649A5]/10 text-sm">
+              <!-- SEÇÃO: ESPECIFICAÇÕES -->
+              <tr class="bg-[#D66954]/10">
+                <td colspan="4" class="px-6 py-3 font-extrabold text-xs uppercase tracking-wider text-[#D64950]">
+                  ✨ Especificações & Benefícios Inclusos
+                </td>
+              </tr>
+
+              <tr class="hover:bg-[#FFF9FB] transition-colors">
+                <td class="p-5 font-semibold text-[#2D1B24]">
+                  Guias de Segurança Feminina
+                  <span class="block text-xs font-normal text-[#6E505E]">Bairros seguros, transporte confiável e alertas locais</span>
+                </td>
+                <td class="p-5 text-center border-l border-[#D649A5]/10 text-[#5E4350]">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#D67849]/15 text-[#D67849] font-semibold text-xs">
+                    Resumo Básico (3 cidades)
+                  </span>
+                </td>
+                <td class="p-5 text-center bg-[#FFF5FA] border-l-2 border-r-2 border-[#D649A5] font-semibold text-[#2D1B24]">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#D649A5]/15 text-[#D649A5] font-bold text-xs">
+                    ✓ Acesso Ilimitado (+80 cidades)
+                  </span>
+                </td>
+                <td class="p-5 text-center border-l border-[#D649A5]/10 font-semibold text-[#2D1B24]">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#BB10D6]/15 text-[#BB10D6] font-bold text-xs">
+                    ✓ Ilimitado + Alertas em Tempo Real
+                  </span>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-[#FFF9FB] transition-colors">
+                <td class="p-5 font-semibold text-[#2D1B24]">
+                  Mapas Interativos & Cafés Instagramáveis
+                  <span class="block text-xs font-normal text-[#6E505E]">Pins salvos no Google Maps com melhores horários de luz</span>
+                </td>
+                <td class="p-5 text-center border-l border-[#D649A5]/10 text-[#5E4350]">
+                  10 pontos por destino
+                </td>
+                <td class="p-5 text-center bg-[#FFF5FA] border-l-2 border-r-2 border-[#D649A5] font-semibold text-[#D649A5]">
+                  ✓ Mapas Completos + Modo Offline
+                </td>
+                <td class="p-5 text-center border-l border-[#D649A5]/10 font-semibold text-[#BB10D6]">
+                  ✓ Mapas Completos + Rotas Secretas
+                </td>
+              </tr>
+
+              <tr class="hover:bg-[#FFF9FB] transition-colors">
+                <td class="p-5 font-semibold text-[#2D1B24]">
+                  Clube de Descontos em Parceiros
+                  <span class="block text-xs font-normal text-[#6E505E]">Cafeterias, hotéis boutique, spas e passeios guiados</span>
+                </td>
+                <td class="p-5 text-center border-l border-[#D649A5]/10 text-gray-400">
+                  —
+                </td>
+                <td class="p-5 text-center bg-[#FFF5FA] border-l-2 border-r-2 border-[#D649A5] font-semibold text-[#2D1B24]">
+                  Até <span class="text-[#D64950] font-extrabold">15% OFF</span> em parceiros
+                </td>
+                <td class="p-5 text-center border-l border-[#D649A5]/10 font-semibold text-[#2D1B24]">
+                  Até <span class="text-[#BB10D6] font-extrabold">30% OFF</span> + Cortesias VIP
+                </td>
+              </tr>
+
+              <tr class="hover:bg-[#FFF9FB] transition-colors">
+                <td class="p-5 font-semibold text-[#2D1B24]">
+                  Comunidade Exclusiva de Viajantes
+                  <span class="block text-xs font-normal text-[#6E505E]">Conecte-se com garotas no mesmo destino que você</span>
+                </td>
+                <td class="p-5 text-center border-l border-[#D649A5]/10 text-[#5E4350]">
+                  Apenas leitura no fórum
+                </td>
+                <td class="p-5 text-center bg-[#FFF5FA] border-l-2 border-r-2 border-[#D649A5] font-semibold text-[#D649A5]">
+                  ✓ Grupos por Cidade + Match de Companhia
+                </td>
+                <td class="p-5 text-center border-l border-[#D649A5]/10 font-semibold text-[#BB10D6]">
+                  ✓ Grupos VIP + Encontros Presenciais
+                </td>
+              </tr>
+
+              <tr class="hover:bg-[#FFF9FB] transition-colors">
+                <td class="p-5 font-semibold text-[#2D1B24]">
+                  Roteiro Personalizado & Concierge
+                  <span class="block text-xs font-normal text-[#6E505E]">Consultoria individual feita por nossas especialistas</span>
+                </td>
+                <td class="p-5 text-center border-l border-[#D649A5]/10 text-gray-400">
+                  —
+                </td>
+                <td class="p-5 text-center bg-[#FFF5FA] border-l-2 border-r-2 border-[#D649A5] text-[#5E4350]">
+                  1 revisão de roteiro/semestre
+                </td>
+                <td class="p-5 text-center border-l border-[#D649A5]/10 font-bold text-[#BB10D6]">
+                  ✓ 2 Roteiros Sob Medida/mês + Concierge
+                </td>
+              </tr>
+
+              <!-- SEÇÃO: HORÁRIOS -->
+              <tr class="bg-[#D649A5]/10">
+                <td colspan="4" class="px-6 py-3 font-extrabold text-xs uppercase tracking-wider text-[#BB10D6]">
+                  🕒 Horários de Atendimento, Atualizações & Eventos
+                </td>
+              </tr>
+
+              <tr class="hover:bg-[#FFF9FB] transition-colors">
+                <td class="p-5 font-semibold text-[#2D1B24]">
+                  Horário do Suporte & Concierge
+                  <span class="block text-xs font-normal text-[#6E505E]">Atendimento humanizado via chat e WhatsApp</span>
+                </td>
+                <td class="p-5 text-center border-l border-[#D649A5]/10 text-[#5E4350]">
+                  <span class="font-semibold text-[#D67849] block">Seg a Sex</span>
+                  09h às 18h (via E-mail)
+                </td>
+                <td class="p-5 text-center bg-[#FFF5FA] border-l-2 border-r-2 border-[#D649A5] text-[#2D1B24]">
+                  <span class="font-bold text-[#D649A5] block">Seg a Sáb</span>
+                  08h às 22h (Chat & WhatsApp)
+                </td>
+                <td class="p-5 text-center border-l border-[#D649A5]/10 text-[#2D1B24]">
+                  <span class="font-bold text-[#BB10D6] block">Todos os dias (24/7)</span>
+                  Concierge de emergência em viagem
+                </td>
+              </tr>
+
+              <tr class="hover:bg-[#FFF9FB] transition-colors">
+                <td class="p-5 font-semibold text-[#2D1B24]">
+                  Atualização dos Guias & Curadoria
+                  <span class="block text-xs font-normal text-[#6E505E]">Novos cafés, exposições e alertas de temporada</span>
+                </td>
+                <td class="p-5 text-center border-l border-[#D649A5]/10 text-[#5E4350]">
+                  Mensal (todo dia 01 às 10h)
+                </td>
+                <td class="p-5 text-center bg-[#FFF5FA] border-l-2 border-r-2 border-[#D649A5] text-[#2D1B24]">
+                  Semanal (Quintas às 12h)
+                </td>
+                <td class="p-5 text-center border-l border-[#D649A5]/10 font-semibold text-[#BB10D6]">
+                  Acesso Antecipado (Terças às 09h)
+                </td>
+              </tr>
+
+              <tr class="hover:bg-[#FFF9FB] transition-colors">
+                <td class="p-5 font-semibold text-[#2D1B24]">
+                  Lives & Encontros da Comunidade
+                  <span class="block text-xs font-normal text-[#6E505E]">Bate-papos de planejamento e encontros locais</span>
+                </td>
+                <td class="p-5 text-center border-l border-[#D649A5]/10 text-[#5E4350]">
+                  1ª Quarta do mês às 19h30
+                </td>
+                <td class="p-5 text-center bg-[#FFF5FA] border-l-2 border-r-2 border-[#D649A5] border-b-2 text-[#2D1B24]">
+                  Toda Quarta às 19h30 (Online)
+                </td>
+                <td class="p-5 text-center border-l border-[#D649A5]/10 text-[#2D1B24]">
+                  Quartas às 19h30 + <span class="font-bold text-[#D64950]">Brunch Mensal (Sáb 10h)</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- VISUALIZAÇÃO 2: CARDS DE PLANOS (RESPONSIVO)              -->
+    <!-- ========================================================= -->
+    <div id="view-cards" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+      
+      <!-- Card 1: Exploradora Gratuita -->
+      <div class="bg-white rounded-3xl p-7 shadow-lg border border-[#D67849]/30 flex flex-col justify-between hover:shadow-xl transition-shadow">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3.5 py-1 rounded-full text-xs font-bold text-white" style="background-color: #D67849;">
+              Para Começar
+            </span>
+            <span class="text-xs font-semibold text-[#D67849]">Acesso Imediato</span>
+          </div>
+          <h3 class="text-2xl font-extrabold text-[#2D1B24]">Exploradora Gratuita</h3>
+          <p class="text-sm text-[#6E505E] mt-1">Ideal para planejar sua primeira viagem solo ou entre amigas com dicas essenciais.</p>
+          
+          <div class="my-6 p-4 rounded-2xl bg-[#FFF7F4] border border-[#D67849]/20">
+            <div class="flex items-baseline gap-1">
+              <span class="text-4xl font-extrabold text-[#D67849]">Grátis</span>
+              <span class="text-sm text-[#6E505E]">/ para sempre</span>
+            </div>
+            <p class="text-xs text-[#6E505E] mt-1">Sem necessidade de cartão de crédito</p>
+          </div>
+
+          <!-- Especificações -->
+          <div class="mb-6">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#D67849] mb-3">✨ Especificações</h4>
+            <ul class="space-y-2.5 text-sm text-[#3E2731]">
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#D67849] font-bold">✓</span>
+                <span>Guias de segurança feminina (3 cidades)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#D67849] font-bold">✓</span>
+                <span>10 pontos instagramáveis salvos por destino</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#D67849] font-bold">✓</span>
+                <span>Acesso de leitura ao fórum da comunidade</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Horários -->
+          <div class="p-4 rounded-2xl bg-[#FFF9FA] border border-[#D66954]/20">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#D66954] mb-2">🕒 Horários</h4>
+            <ul class="space-y-1.5 text-xs text-[#5E4350]">
+              <li><strong>Suporte:</strong> Seg a Sex, 09h às 18h (E-mail)</li>
+              <li><strong>Atualização de guias:</strong> Todo dia 01 às 10h</li>
+              <li><strong>Live aberta:</strong> 1ª Quarta do mês às 19h30</li>
+            </ul>
+          </div>
+        </div>
+
+        <button onclick="selectPlan('Exploradora Gratuita')" class="mt-7 w-full py-3.5 px-5 rounded-2xl text-sm font-bold border-2 border-[#D67849] text-[#D67849] hover:bg-[#D67849] hover:text-white transition-all">
+          Começar Gratuitamente
+        </button>
+      </div>
+
+      <!-- Card 2: Roteiro & Dicas VIP (Destaque) -->
+      <div class="bg-white rounded-3xl p-7 shadow-2xl border-2 border-[#D649A5] flex flex-col justify-between relative transform lg:-translate-y-2">
+        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+          <span class="px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider text-white bg-palette-gradient shadow-md">
+            ★ Escolha Favorita das Viajantes
+          </span>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-4 mt-2">
+            <span class="px-3.5 py-1 rounded-full text-xs font-bold text-white" style="background-color: #D64950;">
+              Mais Completo
+            </span>
+            <span class="text-xs font-bold text-[#D649A5]">+80 Destinos</span>
+          </div>
+          <h3 class="text-2xl font-extrabold text-[#2D1B24]">Roteiro & Dicas VIP</h3>
+          <p class="text-sm text-[#6E505E] mt-1">Tudo o que você precisa para explorar cidades com autonomia, economia e segurança.</p>
+          
+          <div class="my-6 p-4 rounded-2xl bg-[#FFF3F9] border border-[#D649A5]/25">
+            <div class="flex items-baseline gap-1">
+              <span class="text-base font-bold text-[#D649A5]">R$</span>
+              <span id="card-price-vip" class="text-4xl font-extrabold text-[#D649A5]">29,90</span>
+              <span class="text-sm text-[#6E505E]">/mês</span>
+            </div>
+            <p id="card-sub-vip" class="text-xs text-[#D64950] font-semibold mt-1">Cobrado mensalmente • Cancele quando quiser</p>
+          </div>
+
+          <!-- Especificações -->
+          <div class="mb-6">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#D649A5] mb-3">✨ Especificações</h4>
+            <ul class="space-y-2.5 text-sm text-[#3E2731]">
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#D649A5] font-bold">✓</span>
+                <span><strong>Guias ilimitados</strong> de segurança feminina (+80 cidades)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#D649A5] font-bold">✓</span>
+                <span>Mapas interativos offline + cafés e spots fotográficos</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#D649A5] font-bold">✓</span>
+                <span><strong>Até 15% OFF</strong> em cafés, hotéis boutique e passeios</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#D649A5] font-bold">✓</span>
+                <span>Grupos por cidade para encontrar companhia de viagem</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#D649A5] font-bold">✓</span>
+                <span>1 revisão personalizada do seu roteiro por semestre</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Horários -->
+          <div class="p-4 rounded-2xl bg-[#FFF5FA] border border-[#D649A5]/20">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#D64950] mb-2">🕒 Horários</h4>
+            <ul class="space-y-1.5 text-xs text-[#5E4350]">
+              <li><strong>Suporte VIP:</strong> Seg a Sáb, 08h às 22h (WhatsApp)</li>
+              <li><strong>Novos roteiros:</strong> Toda Quinta-feira às 12h</li>
+              <li><strong>Lives de planejamento:</strong> Toda Quarta às 19h30</li>
+            </ul>
+          </div>
+        </div>
+
+        <button onclick="selectPlan('Roteiro & Dicas VIP')" class="mt-7 w-full py-3.5 px-5 rounded-2xl text-sm font-bold text-white bg-palette-gradient shadow-lg hover:opacity-95 transition-all">
+          Assinar Roteiro & Dicas VIP
+        </button>
+      </div>
+
+      <!-- Card 3: Club das Viajantes -->
+      <div class="bg-white rounded-3xl p-7 shadow-lg border border-[#BB10D6]/30 flex flex-col justify-between hover:shadow-xl transition-shadow">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3.5 py-1 rounded-full text-xs font-bold text-white" style="background-color: #BB10D6;">
+              Experiência Completa
+            </span>
+            <span class="text-xs font-bold text-[#BB10D6]">Concierge 24/7</span>
+          </div>
+          <h3 class="text-2xl font-extrabold text-[#2D1B24]">Club das Viajantes</h3>
+          <p class="text-sm text-[#6E505E] mt-1">Para viajantes frequentes que desejam roteiros sob medida, concierge e eventos presenciais.</p>
+          
+          <div class="my-6 p-4 rounded-2xl bg-[#FAF2FD] border border-[#BB10D6]/20">
+            <div class="flex items-baseline gap-1">
+              <span class="text-base font-bold text-[#BB10D6]">R$</span>
+              <span id="card-price-club" class="text-4xl font-extrabold text-[#BB10D6]">59,90</span>
+              <span class="text-sm text-[#6E505E]">/mês</span>
+            </div>
+            <p id="card-sub-club" class="text-xs text-[#BB10D6] font-semibold mt-1">Cobrado mensalmente • Benefícios VIP</p>
+          </div>
+
+          <!-- Especificações -->
+          <div class="mb-6">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#BB10D6] mb-3">✨ Especificações</h4>
+            <ul class="space-y-2.5 text-sm text-[#3E2731]">
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#BB10D6] font-bold">✓</span>
+                <span>Tudo do plano <strong>Roteiro & Dicas VIP</strong></span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#BB10D6] font-bold">✓</span>
+                <span><strong>2 roteiros 100% personalizados</strong> por mês</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#BB10D6] font-bold">✓</span>
+                <span><strong>Até 30% OFF</strong> + upgrades e cortesias em parceiros</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#BB10D6] font-bold">✓</span>
+                <span>Alertas de segurança em tempo real no destino</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#BB10D6] font-bold">✓</span>
+                <span>Convite para encontros e brunches presenciais</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Horários -->
+          <div class="p-4 rounded-2xl bg-[#FAF2FD] border border-[#BB10D6]/20">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#BB10D6] mb-2">🕒 Horários</h4>
+            <ul class="space-y-1.5 text-xs text-[#5E4350]">
+              <li><strong>Concierge & Emergência:</strong> 24 horas por dia, 7 dias/sem</li>
+              <li><strong>Acesso antecipado:</strong> Terças às 09h</li>
+              <li><strong>Brunch da Comunidade:</strong> 1 Sábado/mês às 10h</li>
+            </ul>
+          </div>
+        </div>
+
+        <button onclick="selectPlan('Club das Viajantes')" class="mt-7 w-full py-3.5 px-5 rounded-2xl text-sm font-bold text-white transition-all hover:opacity-90 shadow-md" style="background-color: #BB10D6;">
+          Entrar para o Club
+        </button>
+      </div>
+    </div>
+
+    <!-- Rodapé Informativo -->
+    <div class="mt-10 text-center text-xs sm:text-sm text-[#6E505E] flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+      <span class="flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-[#D64950]"></span>
+        Curadoria 100% feita por mulheres
+      </span>
+      <span class="flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-[#D649A5]"></span>
+        Garantia de reembolso de 7 dias
+      </span>
+      <span class="flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-[#D67849]"></span>
+        Sem taxas ocultas
+      </span>
+    </div>
+  </main>
+
+  <script>
+    // Estado atual da interface
+    let currentBilling = 'monthly';
+    let currentView = 'table';
+
+    // Dados de preços para alternância Mensal vs Anual
+    const pricingData = {
+      monthly: {
+        vipPrice: '29,90',
+        vipSub: 'Cobrado mensalmente',
+        vipCardSub: 'Cobrado mensalmente • Cancele quando quiser',
+        clubPrice: '59,90',
+        clubSub: 'Cobrado mensalmente',
+        clubCardSub: 'Cobrado mensalmente • Benefícios VIP'
+      },
+      yearly: {
+        vipPrice: '22,40',
+        vipSub: 'R$ 268,80/ano (Economize 25%)',
+        vipCardSub: 'Equivalente a R$ 268,80 cobrados anualmente',
+        clubPrice: '44,90',
+        clubSub: 'R$ 538,80/ano (Economize 25%)',
+        clubCardSub: 'Equivalente a R$ 538,80 cobrados anualmente'
+      }
+    };
+
+    // Alterna entre cobrança Mensal e Anual
+    function setBillingCycle(cycle) {
+      currentBilling = cycle;
+      const btnMonthly = document.getElementById('btn-monthly');
+      const btnYearly = document.getElementById('btn-yearly');
+
+      if (cycle === 'monthly') {
+        btnMonthly.className = 'px-4 py-2 rounded-xl text-sm font-bold transition-all duration-200 bg-[#D64950] text-white shadow-sm';
+        btnYearly.className = 'px-4 py-2 rounded-xl text-sm font-bold transition-all duration-200 text-[#5E4350] hover:text-[#D64950] flex items-center gap-1.5';
+      } else {
+        btnYearly.className = 'px-4 py-2 rounded-xl text-sm font-bold transition-all duration-200 bg-[#D64950] text-white shadow-sm flex items-center gap-1.5';
+        btnMonthly.className = 'px-4 py-2 rounded-xl text-sm font-bold transition-all duration-200 text-[#5E4350] hover:text-[#D64950]';
+      }
+
+      const data = pricingData[cycle];
+      document.getElementById('table-price-vip').textContent = data.vipPrice;
+      document.getElementById('table-sub-vip').textContent = data.vipSub;
+      document.getElementById('table-price-club').textContent = data.clubPrice;
+      document.getElementById('table-sub-club').textContent = data.clubSub;
+
+      document.getElementById('card-price-vip').textContent = data.vipPrice;
+      document.getElementById('card-sub-vip').textContent = data.vipCardSub;
+      document.getElementById('card-price-club').textContent = data.clubPrice;
+      document.getElementById('card-sub-club').textContent = data.clubCardSub;
+    }
+
+    // Alterna entre Tabela Comparativa e Cards de Planos
+    function setViewMode(mode) {
+      currentView = mode;
+      const viewTable = document.getElementById('view-table');
+      const viewCards = document.getElementById('view-cards');
+      const btnTable = document.getElementById('btn-view-table');
+      const btnCards = document.getElementById('btn-view-cards');
+
+      if (mode === 'table') {
+        viewTable.classList.remove('hidden');
+        viewCards.classList.add('hidden');
+        btnTable.className = 'flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-all duration-200 bg-[#D649A5] text-white shadow-sm';
+        btnCards.className = 'flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-all duration-200 text-[#5E4350] hover:text-[#D649A5]';
+      } else {
+        viewTable.classList.add('hidden');
+        viewCards.classList.remove('hidden');
+        btnCards.className = 'flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-all duration-200 bg-[#D649A5] text-white shadow-sm';
+        btnTable.className = 'flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-all duration-200 text-[#5E4350] hover:text-[#D649A5]';
+      }
+    }
+
+    // Feedback visual ao clicar em assinar um plano
+    function selectPlan(planName) {
+      const cycleLabel = currentBilling === 'monthly' ? 'Mensal' : 'Anual';
+      showToast(`Você selecionou o plano "${planName}" (${cycleLabel})!`);
+    }
+
+    // Copia o código HTML completo para a área de transferência
+    function copyEmbedCode() {
+      try {
+        const fullHtml = document.documentElement.outerHTML;
+        const tempTextarea = document.createElement('textarea');
+        tempTextarea.value = '<!DOCTYPE html>\n' + fullHtml;
+        tempTextarea.style.position = 'fixed';
+        tempTextarea.style.opacity = '0';
+        document.body.appendChild(tempTextarea);
+        tempTextarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempTextarea);
+        showToast('Código HTML/CSS copiado para a área de transferência!');
+      } catch (err) {
+        showToast('Não foi possível copiar automaticamente. Use Ctrl+A e Ctrl+C.');
+      }
+    }
+
+    // Exibe mensagem flutuante (Toast)
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast-notification');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 3200);
+    }
+  </script>
+</body>
+</html>
